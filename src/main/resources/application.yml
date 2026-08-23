@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: PTIT_CNTT2_IT213_SS8_EX1
+
+  datasource:
+    url: jdbc:postgresql://aws-0-ap-southeast-1.pooler.supabase.com:6543/postgres?sslmode=require
+    username: postgres.your_project_id
+    password: YourSecurePassword
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      maximum-pool-size: 4
+      minimum-idle: 2
+      idle-timeout: 30000
+      connection-timeout: 20000
+      pool-name: SupabasePgVectorHikariPool
+
+  ai:
+    vectorstore:
+      pgvector:
+        table-name: vector_store
+        dimension: 768
+        initialize-schema: true
+        distance-type: COSINE_DISTANCE
+    ollama:
+      base-url: http://localhost:11434
+      embedding:
+        options:
+          model: nomic-embed-text
+
+logging:
+  level:
+    root: INFO
+    com.example.ptit_cntt2_it213_ss8_ex1: DEBUG
+    org.springframework.ai: INFO
